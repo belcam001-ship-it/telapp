@@ -21,9 +21,32 @@
     </div>
   </div>
 
-  <main id="viewport">
-    <canvas id="gridCanvas"></canvas>
-  </main>
+  <div id="workspace">
+    <div class="ruler-corner" aria-hidden="true">cm</div>
+    <canvas id="rulerTop" class="ruler-top" aria-hidden="true"></canvas>
+    <canvas id="rulerLeft" class="ruler-left" aria-hidden="true"></canvas>
+
+    <div id="floatingTools" class="floating-tools" role="group" aria-label="Herramientas flotantes">
+      <button id="floatBrush" class="active" type="button" title="Pincel">Pincel</button>
+      <button id="floatEraser" type="button" title="Borrador">Borrador</button>
+    </div>
+
+    <main id="viewport">
+      <div id="canvasStage" class="canvas-stage">
+        <button type="button" class="edge-handle edge-top" data-edge="top" title="Arrastra para expandir o recortar Arriba" aria-label="Redimensionar borde superior"></button>
+        <button type="button" class="edge-handle edge-bottom" data-edge="bottom" title="Arrastra para expandir o recortar Abajo" aria-label="Redimensionar borde inferior"></button>
+        <button type="button" class="edge-handle edge-left" data-edge="left" title="Arrastra para expandir o recortar Izquierda" aria-label="Redimensionar borde izquierdo"></button>
+        <button type="button" class="edge-handle edge-right" data-edge="right" title="Arrastra para expandir o recortar Derecha" aria-label="Redimensionar borde derecho"></button>
+
+        <div class="grid-frame">
+          <div class="unit-corner" aria-hidden="true">#</div>
+          <canvas id="colNumbersCanvas" class="col-numbers-canvas" aria-hidden="true"></canvas>
+          <canvas id="rowNumbersCanvas" class="row-numbers-canvas" aria-hidden="true"></canvas>
+          <canvas id="gridCanvas"></canvas>
+        </div>
+      </div>
+    </main>
+  </div>
 
   <aside id="panel" class="panel-bottom">
     <div class="panel-mobile-bar">
@@ -56,6 +79,15 @@
           <input id="heightCm" type="number" value="6" min="0.1" step="0.5" />
         </label>
       </div>
+
+      <label>
+        Al escribir medida, expandir desde:
+        <select id="resizeOrigin">
+          <option value="both">Ambos lados (centrado)</option>
+          <option value="end">Derecha / Abajo</option>
+          <option value="start">Izquierda / Arriba</option>
+        </select>
+      </label>
 
       <div class="grid-inputs">
         <label>
@@ -118,18 +150,18 @@
         <img src="logopacha.svg" alt="Logo Telapp" class="info-logo custom-logo" />
         <div>
           <h2 id="infoModalTitle">Información de la app</h2>
+          <p class="info-badge">by Pacha</p>
         </div>
         <button id="btnCloseInfo" class="info-close" type="button" aria-label="Cerrar información">✕</button>
       </div>
 
       <div class="info-body">
-        <p><strong>Telapp</strong>Es una herramienta para crear patrones y replicarlos en telar.</p>
-        <p><strong>Desarrollado por:</strong> Pacha-Ltda.</p>
-        <p><strong>Uso táctil:</strong> Lienzo programable, con simteria espejo para mejor rendmiento
+        <p><strong>Telapp</strong> Herramienta para el diseño de patrones para telar. </p>
+        <p><strong>Desarrollado por:</strong>Pacha</strong>.</p>
+      </div>
 
       <div class="info-footer">
-        <span class="info-credit">by Pacha copyright 2026</span>
-        </span>
+        <span class="info-credit">by Pacha</span>
         <button id="btnAcceptInfo" class="info-ok" type="button">Cerrar</button>
       </div>
     </div>
@@ -138,3 +170,4 @@
   <script src="app.js" defer></script>
 </body>
 </html>
+
